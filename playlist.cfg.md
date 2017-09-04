@@ -5,7 +5,7 @@ An in-game GUI allows full editing. Hand editing is also possible and can usuall
 ---
 
 ## Data Format
-Structure of a playlist entry. Multiple playlists appear one after the other in '/Kerbal Space Program/Playlists/playlists.cfg'. Playlists earlier in the file are played before later ones that otherwise match prerequisite conditions.
+Structure of a playlist entry. Multiple playlists appear one after the other in "/Kerbal Space Program/Playlists/playlists.cfg". Playlists earlier in the file are played before later ones that otherwise match prerequisite conditions.
 <pre>playlist
 {
     name = [text]		 // ASCII characters accepted. curly braces {} ignored
@@ -37,8 +37,7 @@ Structure of a playlist entry. Multiple playlists appear one after the other in 
         cameraMode = Name1 | Name2	// Names in list separated | by | pipes.
         bodyName = [text]		// Arbitrary text. Only works on match with list of celestial bodies.
     }
-}
-</pre>
+}</pre>
 
 
 
