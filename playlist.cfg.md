@@ -8,38 +8,62 @@ An in-game GUI allows full editing. Hand editing is also possible and can usuall
 Structure of a playlist entry. Multiple playlists appear one after the other in '/Kerbal Space Program/Playlists/playlists.cfg'. Playlists earlier in the file are played before later ones that otherwise match prerequisite conditions.
 <pre>playlist
 {
-	name = [text]				// ASCII characters accepted. curly braces {} ignored
-	enabled = [boolean]			// Plays if 'True' and playWhen matches (line absent equals 'True')
-	loop = [boolean]			// Repeat all tracks at least once. (line absent equals 'True')
-	shuffle = [boolean]			// Randomize track list. (line absent equals 'False')
-	preloadTime = [float]			// Load 'x' seconds before playing. (line absent equals '0')
-	pauseOnGamePause = [boolean]		// Doesn't work. Should pause music while game paused. (line absent equals 'True')
-	disableAfterPlay = [boolean]		// After all tracks play once, playlist disabled. (line absent equals 'False')
-	playNext = [text]			// After all tracks play once, named playlist plays next. (will enable target playlist if is disabled)
-	playBefore = [text]			// Playlist that this playlist should be played before. (none use, but works)
-	playAfter = [text]			// Playlist that this playlist should be played after. (none use, but works)
+	name = [text]
+	// ASCII characters accepted. curly braces {} ignored
+	enabled = [boolean]
+	// Plays if 'True' and playWhen matches (line absent equals 'True')
+	loop = [boolean]
+	// Repeat all tracks at least once. (line absent equals 'True')
+	shuffle = [boolean]
+	// Randomize track list. (line absent equals 'False')
+	preloadTime = [float]
+	// Load 'x' seconds before playing. (line absent equals '0')
+	pauseOnGamePause = [boolean]
+	// Doesn't work. Should pause music while game paused. (line absent equals 'True')
+	disableAfterPlay = [boolean]
+	// After all tracks play once, playlist disabled. (line absent equals 'False')
+	playNext = [text]
+	// After all tracks play once, named playlist plays next. (will enable target playlist if is disabled)
+	playBefore = [text]
+	// Playlist that this playlist should be played before. (none use, but works)
+	playAfter = [text]
+	// Playlist that this playlist should be played after. (none use, but works)
 	tracks			// One to seemingly any number of tracks per playlist.
 	{
-		track = [text]			// name with spaces-dashes_underscores and all without.filetype
+		track = [text]
+		// name with spaces-dashes_underscores and all without.filetype
 	}
 	playWhen		// Set of prerequisite conditions which must all match current conditions, usually.
 	{
-		inAtmosphere = [boolean]	// Playlist applies to "Either" if line missing
-		timeOfDay = Name1 | Name2	// only "SpaceCentre" scene uses
+		inAtmosphere = [boolean]
+		// Playlist applies to "Either" if line missing
+		timeOfDay = Name1 | Name2
+		// only "SpaceCentre" scene uses
 		maxVelocitySurface = [float]	// (broken)
 		minVelocitySurface = [float]	// (broken)
 		maxVelocityOrbital = [float]	// (can stop but not start playlist)
 		minVelocityOrbital = [float]	// (can prevent playlist starting)
 		maxAltitude = [float]		// (can stop but not start playlist)
 		minAltitude = [float]		// (can prevent playlist starting)
-		scene = Name1 | Name2		// Names in scene list separated | by | pipes. REQUIRED or plays in all scenes.
-		situation = NAME / number	// Single names in list or number codes for combinations
-		cameraMode = Name1 | Name2	// Names in list separated | by | pipes.
-		bodyName = [text]		// Arbitrary text. Only works on match with list of celestial bodies.
+		scene = Name1 | Name2
+		// Names in scene list separated | by | pipes. REQUIRED or plays in all scenes.
+		situation = NAME / number
+		// Single names in list or number codes for combinations
+		cameraMode = Name1 | Name2
+		// Names in list separated | by | pipes.
+		bodyName = [text]
+		// Arbitrary text. Only works on match with list of celestial bodies.
 	}
 }
 </pre>
 
+
+
+### timeOfDay
+Names in the following list, separated by pipes `|`.  
+This applies only to the SpaceCenter scene and describes day/night specifically at the KSC on Kerbin.
+
+`NightAM | TwilightAM | DayAM | DayPM | TwilightPM | NightPM`
 
 
 ### scene
@@ -112,7 +136,16 @@ Name, or sum of number codes if playlist applies to multiple `situation`s.
 [128] DOCKED 		-- docked with another vessel</pre>
 
 
+### cameraMode
+Names in the following list, separated by pipes `|`.
+
+`Flight | Map | External | IVA | Internal`
+
+
 ### bodyName
 Names used for celestial bodies in KSP solar system separated by pipes `|`. (likely works with planet replacer mods)
 
 `Sun | Moho | Eve | Gilly | Kerbin | Mun | Minmus | Duna | Ike | Dres | Jool | Laythe | Vall | Tylo | Bop | Pol | Eeloo`
+
+
+### cameraMode
