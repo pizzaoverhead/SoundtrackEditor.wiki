@@ -40,7 +40,6 @@ Structure of a playlist entry. Multiple playlists appear one after the other in 
 }</pre>
 
 
-
 ### timeOfDay
 Names in the following list, separated by pipes `|`.  
 This applies only to the SpaceCentre scene and describes day/night specifically at the KSC on Kerbin.
